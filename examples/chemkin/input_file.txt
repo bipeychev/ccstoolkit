@@ -1,0 +1,52 @@
+#This is a comment. It is ignored.
+
+[REACTIONS]					#Give a name to each reaction!
+r1: i2N2 -> 2i + N2
+r2: BuO2 + BuH -> BuO2H + Bu
+r3: iO2 + BuH -> iO2H + Bu
+r4: Bu + O2 -> BuO2
+r5: i + O2 -> iO2
+r6: 2BuO2 -> Bu2O2 + O2
+
+[RATE CONSTANTS]			#If you skip a reaction, the rate constant is set to 1
+r1: 7.8e-5,
+r2: 0.86
+r3: 0.86e-3
+r4: 6e7
+r5: 6e7
+r6: 6e7, 5e3, 298.15
+
+[RATE LAWS]					#Add only the ones that are not elementary like
+r2: [BuO2]^1.5*[BuH]
+r4: [Bu]*[O2]**0.5
+
+[REACTOR]
+TYPE = batch
+VOLUME = 100
+CS AREA = 20
+LENGTH = 5
+
+[RUNS]
+NAME = my run 1
+REACTION TIME = 20
+GRID POINTS = 1000
+TEMPERATURE = 273					
+BuH = 9810	  			#The concentrations go in here. It is inferred that they are concentrations, because they are not key words.
+O2 = 10*  	 			#Mark the constant concentrations with *	#Skip all whose initial concentration is 0 
+i2N2 = 48
+Bu = 0	
+
+NEXT					#NEXT starts a new run #probably a better way
+NAME = my run 2
+REACTION TIME = 20
+GRID POINTS = 1000
+TEMPERATURE = 358.15
+BuH = 9810*	  			
+O2 = 10*  	 		
+i2N2 = 48
+
+[EXPERIMENTAL]
+#??????????	
+
+[FITTING]
+#??????????	 	 
