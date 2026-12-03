@@ -39,8 +39,6 @@
 
 - Move all the regex patterns in one file
 
-- Move R=8.31415 in common to be shared by the entire package
-
 - The is a lot of isinstance -> raise TypeError. _ReactorCore has a _check_type method. Move it in a separate mixin to be used by the other classes as well (Reaction, Scheme).
 
 - Should scheme be called mechanism?!
@@ -80,8 +78,6 @@ so that reactor can calculate the chi correctly. -> Maybe just add_inert to Reac
 - Add the steady state - How do you solve that in a general case? Do i have to add mass balances?
 
 - Add print and save options
-
-- Should scheme be part of Run?
 
 - Runs should in some way let you set components to constant (so you do not have to do it beforehand/wont apply to the original scheme)
 
